@@ -1,17 +1,19 @@
 <div class="todos">
-  <form (submit)="addTodo()">
-    <input
-    type="text"
-    name="inputTodo"
-    placeholder="Enter todo..."
-    class="todo-input"
-    [(ngModel)]="inputTodo"
-    />
-    <input type="submit" value="Add Todo" class="todo-submit">
+  <form (ngSubmit)="addTodo()">
+    <label for="new-todo">New task</label>
+    <input id="new-todo" type="text" name="inputTodo" class="todo-input" [(ngModel)]="inputTodo">
+    <button type="submit" class="todo-submit" [disabled]="!inputTodo.trim()">Add task</button>
   </form>
-  <div *ngFor="let todo of todos; let i = index;" class="todo {{ (todo.completed ? 'done' : '') }}">
-    <div class="id">{{ i }}</div>
-    <div class="content" (click)="toggleDone(i)">{{ todo.content }}</div>
-    <button class="delete" (click)="deleteTodo(i)">Remove</button>
+
+  <p *ngIf="storageUnavailable" role="status">Tasks could not be saved in this browser.</p>
+  <p *ngIf="!todos.length">No tasks yet.</p>
+
+  <div *ngFor="let todo of todos; trackBy: trackTodo" class="todo" [class.done]="todo.completed">
+    <label class="content">
+      <input type="checkbox" [checked]="todo.completed" (change)="toggleDone(todo.id)">
+      {{ todo.content }}
+    </label>
+    <button type="button" class="delete" [attr.aria-label]="'Remove ' + todo.content"
+      (click)="deleteTodo(todo.id)">Remove</button>
   </div>
 </div>

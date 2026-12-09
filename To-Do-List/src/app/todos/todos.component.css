@@ -2,7 +2,9 @@
   display: flex;
   padding: 10px 15px;
   background-color: rgb(11, 133, 240);
-  border-bottom: 1 px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  gap: 0.75rem;
+  align-items: center;
 }
 
 .todo:nth-child(even){
@@ -13,12 +15,10 @@
   border-bottom: 0;
 }
 
-.todo .id{
-  flex: 1 1 50 px;
-}
-
 .todo .content {
-  flex: 1 1 100%;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .todo.done .content {
@@ -34,7 +34,6 @@
   background-color: #cfcece;
   margin-top: 15px;
   font-size: 20px;
-  outline: none;
 }
 
 .todo-submit {
@@ -51,7 +50,7 @@
   color: #fff;
   margin: 15px auto;
 
-  padding: 10px 15 px;
+  padding: 10px 15px;
   font-size: 18px;
   font-weight: 700;
 }
